@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "baypy"
+version = "0.1.0"
+description = "Python, written in Baybayin."
+readme = "README.md"
+# 3.11+ for ᜍ (RA)
+requires-python = ">=3.11"
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Natural Language :: Tagalog",
+    "Topic :: Software Development :: Interpreters",
+    "Topic :: Education",
+]
+
+[project.scripts]
+baypy = "baypy.__main__:main"
+
+[tool.setuptools]
+packages = ["baypy"]

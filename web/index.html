@@ -1,0 +1,1406 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>Baypy Playground</title>
+    <meta
+      name="description"
+      content="Write and run Python in Baybayin script, right in your browser."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Noto+Sans+Tagalog&display=swap"
+    />
+    <script>
+      try {
+        var t = JSON.parse(
+          localStorage.getItem("baypy-settings-v2") || "{}",
+        ).theme;
+        if (t === "light" || t === "dark")
+          document.documentElement.dataset.theme = t;
+      } catch (_) {}
+    </script>
+    <style>
+      :root {
+        --bg: #e8ece7;
+        --panel: #ffffff;
+        --raised: #f3f6f2;
+        --hover: #e9eee8;
+        --line: #d7ddd4;
+        --ink: #17201a;
+        --muted: #5b695f;
+        --faint: #8c978f;
+        --accent: #0c855b;
+        --accent-soft: rgba(12, 133, 91, 0.12);
+        --run: #0f8a5f;
+        --run-hover: #0c774f;
+        --run-ink: #ffffff;
+        --danger: #c2372c;
+        --warn: #9d5d00;
+        --term: #fafbf9;
+        --active-line: rgba(12, 133, 91, 0.065);
+        --selection: rgba(12, 133, 91, 0.24);
+        --shadow:
+          0 1px 2px rgba(20, 30, 24, 0.06), 0 4px 16px rgba(20, 30, 24, 0.05);
+
+        --hl-keyword: #a2307f;
+        --hl-const: #6a4cb8;
+        --hl-builtin: #0b6a86;
+        --hl-method: #3d5cab;
+        --hl-def: #0c855b;
+        --hl-string: #8a5a00;
+        --hl-number: #b0461a;
+        --hl-comment: #7b877f;
+
+        --font-ui: "Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
+        --font-code:
+          "Geist Mono", "Noto Sans Tagalog", "Segoe UI Historic", ui-monospace,
+          Consolas, monospace;
+        --font-bay: "Noto Sans Tagalog", "Segoe UI Historic", sans-serif;
+        --code-size: 16px;
+        --code-line: 28px;
+        --pad-top: 14px;
+        --radius: 10px;
+        color-scheme: light;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) {
+          --bg: #080b0a;
+          --panel: #0f1412;
+          --raised: #141a17;
+          --hover: #1b2420;
+          --line: #222c27;
+          --ink: #e2e9e4;
+          --muted: #8d9b93;
+          --faint: #5f6c65;
+          --accent: #43d19f;
+          --accent-soft: rgba(67, 209, 159, 0.12);
+          --run: #1c9c6c;
+          --run-hover: #22b07b;
+          --run-ink: #ffffff;
+          --danger: #ff7266;
+          --warn: #eeb04c;
+          --term: #0b0f0d;
+          --active-line: rgba(255, 255, 255, 0.04);
+          --selection: rgba(67, 209, 159, 0.26);
+          --shadow:
+            0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 24px rgba(0, 0, 0, 0.25);
+          --hl-keyword: #f08cc8;
+          --hl-const: #b9a3f6;
+          --hl-builtin: #6cc6e0;
+          --hl-method: #9db3f2;
+          --hl-def: #43d19f;
+          --hl-string: #e2b65c;
+          --hl-number: #f29a70;
+          --hl-comment: #6e7c74;
+          color-scheme: dark;
+        }
+      }
+      :root[data-theme="dark"] {
+        --bg: #080b0a;
+        --panel: #0f1412;
+        --raised: #141a17;
+        --hover: #1b2420;
+        --line: #222c27;
+        --ink: #e2e9e4;
+        --muted: #8d9b93;
+        --faint: #5f6c65;
+        --accent: #43d19f;
+        --accent-soft: rgba(67, 209, 159, 0.12);
+        --run: #1c9c6c;
+        --run-hover: #22b07b;
+        --run-ink: #ffffff;
+        --danger: #ff7266;
+        --warn: #eeb04c;
+        --term: #0b0f0d;
+        --active-line: rgba(255, 255, 255, 0.04);
+        --selection: rgba(67, 209, 159, 0.26);
+        --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 24px rgba(0, 0, 0, 0.25);
+        --hl-keyword: #f08cc8;
+        --hl-const: #b9a3f6;
+        --hl-builtin: #6cc6e0;
+        --hl-method: #9db3f2;
+        --hl-def: #43d19f;
+        --hl-string: #e2b65c;
+        --hl-number: #f29a70;
+        --hl-comment: #6e7c74;
+        color-scheme: dark;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        height: 100%;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font: 14px/1.5 var(--font-ui);
+        -webkit-font-smoothing: antialiased;
+      }
+      /* Not on <body>: extensions inject elements there */
+      .app {
+        height: 100%;
+        display: grid;
+        grid-template-rows: auto minmax(0, 1fr) auto;
+      }
+      button,
+      select,
+      input,
+      textarea {
+        font: inherit;
+        color: inherit;
+      }
+      button {
+        cursor: pointer;
+      }
+      :focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      .bay {
+        font-family: var(--font-bay);
+      }
+      svg.i {
+        width: 16px;
+        height: 16px;
+        flex: none;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      kbd {
+        font: 11px var(--font-code);
+        padding: 1px 5px;
+        border-radius: 4px;
+        border: 1px solid color-mix(in srgb, currentColor 30%, transparent);
+        opacity: 0.8;
+      }
+
+      /* App bar */
+      .appbar {
+        display: flex;
+        align-items: center;
+        gap: 10px 14px;
+        flex-wrap: wrap;
+        padding-block: 10px;
+        padding-left: max(14px, env(safe-area-inset-left, 0px));
+        padding-right: max(14px, env(safe-area-inset-right, 0px));
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-right: 6px;
+      }
+      .brand-name {
+        display: grid;
+        line-height: 1.15;
+      }
+      .brand-name b {
+        font-size: 15px;
+        font-weight: 600;
+        letter-spacing: -0.01em;
+      }
+      .brand-name small {
+        font-size: 12px;
+        color: var(--muted);
+      }
+
+      .lang-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        height: 30px;
+        padding: 0 10px;
+        border-radius: 999px;
+        background: var(--panel);
+        border: 1px solid var(--line);
+        font-size: 12px;
+        color: var(--muted);
+        white-space: nowrap;
+      }
+      .lang-pill::before {
+        content: "";
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--warn);
+      }
+      .lang-pill[data-state="ready"]::before {
+        background: var(--accent);
+      }
+      .lang-pill[data-state="error"]::before {
+        background: var(--danger);
+      }
+      .lang-pill[data-state="loading"]::before {
+        animation: pulse 1.2s ease-in-out infinite;
+      }
+      @keyframes pulse {
+        50% {
+          opacity: 0.25;
+        }
+      }
+
+      /* Start dialog */
+      .start {
+        width: min(780px, calc(100% - 32px));
+        max-height: min(86vh, 760px);
+        padding: 0;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        background: var(--panel);
+        color: var(--ink);
+        box-shadow: 0 24px 64px rgba(0, 0, 0, 0.28);
+        overflow: hidden;
+      }
+      .start[open] {
+        display: flex;
+        flex-direction: column;
+        animation: rise 0.18s ease-out;
+      }
+      .start::backdrop {
+        background: rgba(6, 10, 8, 0.55);
+        backdrop-filter: blur(3px);
+      }
+      @keyframes rise {
+        from {
+          opacity: 0;
+          transform: translateY(8px) scale(0.99);
+        }
+      }
+      .start-head {
+        display: flex;
+        align-items: flex-start;
+        gap: 16px;
+        padding: 20px 20px 4px 24px;
+      }
+      .start-head > div {
+        flex: 1;
+        min-width: 0;
+      }
+      .start-head h2 {
+        margin: 0;
+        font-size: 20px;
+        font-weight: 600;
+        letter-spacing: -0.01em;
+        text-wrap: balance;
+      }
+      .start-head p {
+        margin: 6px 0 0;
+        color: var(--muted);
+        max-width: 60ch;
+      }
+      .start-body {
+        flex: 1;
+        min-height: 0;
+        overflow: auto;
+        padding: 16px 24px 20px;
+      }
+      .start-body h3 {
+        margin: 22px 0 10px;
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--faint);
+      }
+      .start-actions {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 10px;
+      }
+      .start-card {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        min-width: 0;
+        padding: 14px 16px;
+        text-align: left;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        background: var(--raised);
+        transition:
+          border-color 0.12s,
+          background 0.12s;
+      }
+      .start-card:hover {
+        border-color: var(--accent);
+        background: var(--hover);
+      }
+      .start-card.blank {
+        border-color: color-mix(in srgb, var(--accent) 55%, var(--line));
+        background: var(--accent-soft);
+      }
+      .start-icon {
+        flex: none;
+        width: 36px;
+        height: 36px;
+        border-radius: 9px;
+        display: grid;
+        place-items: center;
+        background: var(--panel);
+        color: var(--accent);
+        border: 1px solid var(--line);
+      }
+      .start-card.blank .start-icon {
+        background: var(--run);
+        border-color: var(--run);
+        color: var(--run-ink);
+      }
+      .start-text {
+        display: grid;
+        gap: 2px;
+        min-width: 0;
+      }
+      .start-text b {
+        font-weight: 600;
+      }
+      .start-text span {
+        color: var(--muted);
+        font-size: 13px;
+      }
+      .example-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+        gap: 10px;
+      }
+      .example-card {
+        display: grid;
+        gap: 6px;
+        align-content: start;
+        min-width: 0;
+        padding: 12px 14px;
+        text-align: left;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        background: var(--panel);
+        transition:
+          border-color 0.12s,
+          background 0.12s;
+      }
+      .example-card:hover {
+        border-color: var(--accent);
+        background: var(--raised);
+      }
+      .example-card.current {
+        border-color: var(--accent);
+      }
+      .example-card b {
+        font-weight: 600;
+      }
+      .example-card .about {
+        color: var(--muted);
+        font-size: 13px;
+      }
+      .example-card .preview {
+        margin: 2px 0 0;
+        padding: 6px 8px;
+        border-radius: 6px;
+        background: var(--term);
+        border: 1px solid var(--line);
+        font: 13px/1.6 var(--font-code);
+        white-space: pre;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .example-card .tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px;
+      }
+      .example-card .tags span {
+        font-size: 11.5px;
+        padding: 1px 7px;
+        border-radius: 999px;
+        background: var(--hover);
+        color: var(--muted);
+      }
+      .start-foot {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 12px 24px;
+        border-top: 1px solid var(--line);
+        background: var(--raised);
+        color: var(--muted);
+        font-size: 13px;
+        cursor: pointer;
+      }
+      .start-foot input {
+        accent-color: var(--accent);
+        margin: 0;
+      }
+      #code::placeholder {
+        color: var(--faint);
+        -webkit-text-fill-color: var(--faint);
+      }
+      .spacer {
+        flex: 1;
+      }
+
+      .btn {
+        height: 34px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 0 12px;
+        border-radius: 8px;
+        border: 1px solid var(--line);
+        background: var(--panel);
+        font-weight: 500;
+        white-space: nowrap;
+      }
+      .btn:hover {
+        background: var(--hover);
+      }
+      .btn.run {
+        background: var(--run);
+        border-color: var(--run);
+        color: var(--run-ink);
+        padding: 0 16px 0 14px;
+        font-weight: 600;
+        box-shadow: var(--shadow);
+      }
+      .btn.run:hover {
+        background: var(--run-hover);
+        border-color: var(--run-hover);
+      }
+      .btn.run svg {
+        fill: currentColor;
+        stroke: none;
+      }
+      .btn.stop {
+        color: var(--danger);
+      }
+      .btn.stop svg {
+        fill: currentColor;
+        stroke: none;
+      }
+      .icon-btn {
+        width: 30px;
+        height: 30px;
+        display: inline-grid;
+        place-items: center;
+        border: 0;
+        border-radius: 7px;
+        background: transparent;
+        color: var(--muted);
+      }
+      .icon-btn:hover {
+        background: var(--hover);
+        color: var(--ink);
+      }
+      .icon-btn.text {
+        width: auto;
+        padding: 0 8px;
+        font-size: 12px;
+        font-weight: 500;
+        gap: 4px;
+        display: inline-flex;
+        align-items: center;
+      }
+      .appbar .icon-btn {
+        width: 34px;
+        height: 34px;
+        border: 1px solid var(--line);
+        background: var(--panel);
+      }
+      a.icon-btn {
+        text-decoration: none;
+      }
+      svg.i.solid {
+        fill: currentColor;
+        stroke: none;
+      }
+
+      /* Workspace */
+      .workspace {
+        min-height: 0;
+        display: grid;
+        grid-template-columns: minmax(0, var(--split, 58fr)) 10px minmax(
+            0,
+            var(--split-rest, 42fr)
+          );
+        padding-bottom: 10px;
+        padding-left: max(10px, env(safe-area-inset-left, 0px));
+        padding-right: max(10px, env(safe-area-inset-right, 0px));
+      }
+      .panel {
+        min-width: 0;
+        min-height: 0;
+        display: flex;
+        flex-direction: column;
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        overflow: hidden;
+      }
+      .panel-head {
+        flex: none;
+        height: 42px;
+        display: flex;
+        align-items: stretch;
+        gap: 2px;
+        padding-right: 6px;
+        border-bottom: 1px solid var(--line);
+        background: var(--raised);
+      }
+      .panel-head .tools {
+        display: flex;
+        align-items: center;
+        gap: 2px;
+        margin-left: auto;
+        padding-left: 6px;
+      }
+      .tab {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 0 14px;
+        border: 0;
+        background: transparent;
+        color: var(--muted);
+        font-weight: 500;
+        white-space: nowrap;
+        border-bottom: 2px solid transparent;
+        margin-bottom: -1px;
+      }
+      .tab:hover {
+        color: var(--ink);
+      }
+      .tab[aria-selected="true"] {
+        color: var(--ink);
+        border-bottom-color: var(--accent);
+        background: var(--panel);
+      }
+      .tab .dirty {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--faint);
+      }
+
+      .splitter {
+        cursor: col-resize;
+        display: grid;
+        place-items: center;
+        touch-action: none;
+      }
+      .splitter::before {
+        content: "";
+        width: 2px;
+        height: 36px;
+        border-radius: 2px;
+        background: var(--line);
+        transition:
+          background 0.15s,
+          height 0.15s;
+      }
+      .splitter:hover::before,
+      .splitter.dragging::before,
+      .splitter:focus-visible::before {
+        background: var(--accent);
+        height: 60px;
+      }
+      .splitter:focus-visible {
+        outline: none;
+      }
+      body.resizing {
+        cursor: col-resize;
+        user-select: none;
+      }
+
+      /* Editor */
+      .editor {
+        flex: 1;
+        min-height: 0;
+        display: flex;
+        position: relative;
+        background: var(--panel);
+      }
+      .gutter {
+        flex: none;
+        position: relative;
+        overflow: hidden;
+        min-width: 3.4em;
+        padding-right: 12px;
+        font: 13px var(--font-code);
+        color: var(--faint);
+        text-align: right;
+        user-select: none;
+        font-variant-numeric: tabular-nums;
+      }
+      .gutter-inner {
+        padding-top: var(--pad-top);
+        will-change: transform;
+      }
+      .gutter-inner span {
+        display: block;
+        height: var(--code-line);
+        line-height: var(--code-line);
+      }
+      .gutter-inner span.on {
+        color: var(--ink);
+      }
+      .code-wrap {
+        flex: 1;
+        min-width: 0;
+        position: relative;
+        display: flex;
+      }
+      /* #hl sits under the transparent textarea. Color only: bold or italic would misalign it */
+      .hl-layer {
+        position: absolute;
+        inset: 0;
+        margin: 0;
+        overflow: hidden;
+        pointer-events: none;
+      }
+      .active-line {
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 0;
+        height: var(--code-line);
+        background: var(--active-line);
+        will-change: transform;
+      }
+      #hl,
+      #code {
+        font-family: var(--font-code);
+        font-size: var(--code-size);
+        line-height: var(--code-line);
+        padding: var(--pad-top) 16px 40px 4px;
+        margin: 0;
+        white-space: pre;
+        tab-size: 4;
+        letter-spacing: 0;
+      }
+      #hl {
+        display: block;
+        position: relative;
+        color: var(--ink);
+        will-change: transform;
+      }
+      #hl::after {
+        content: " ";
+      }
+      #code {
+        flex: 1;
+        min-width: 0;
+        border: 0;
+        outline: 0;
+        resize: none;
+        background: transparent;
+        overflow: auto;
+        position: relative;
+        color: transparent;
+        -webkit-text-fill-color: transparent;
+        caret-color: var(--accent);
+      }
+      #code::selection {
+        background: var(--selection);
+      }
+      .tk {
+        color: var(--hl-keyword);
+      }
+      .tv {
+        color: var(--hl-const);
+      }
+      .tb {
+        color: var(--hl-builtin);
+      }
+      .tm {
+        color: var(--hl-method);
+      }
+      .td {
+        color: var(--hl-def);
+      }
+      .ts {
+        color: var(--hl-string);
+      }
+      .tn {
+        color: var(--hl-number);
+      }
+      .tc {
+        color: var(--hl-comment);
+      }
+
+      /* Side panel */
+      .run-chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        height: 24px;
+        padding: 0 9px;
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: 500;
+        white-space: nowrap;
+        background: var(--hover);
+        color: var(--muted);
+      }
+      .run-chip[data-state="ok"] {
+        background: var(--accent-soft);
+        color: var(--accent);
+      }
+      .run-chip[data-state="error"] {
+        background: color-mix(in srgb, var(--danger) 13%, transparent);
+        color: var(--danger);
+      }
+      .run-chip[data-state="input"] {
+        background: color-mix(in srgb, var(--warn) 15%, transparent);
+        color: var(--warn);
+      }
+      .run-chip[data-state="running"]::before {
+        content: "";
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        border: 2px solid currentColor;
+        border-right-color: transparent;
+        animation: spin 0.7s linear infinite;
+      }
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      .view {
+        flex: 1;
+        min-height: 0;
+        display: flex;
+        flex-direction: column;
+      }
+      .terminal {
+        flex: 1;
+        min-height: 0;
+        overflow: auto;
+        margin: 0;
+        padding: 14px 16px 24px;
+        background: var(--term);
+        font: 14.5px/1.7 var(--font-code);
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+        cursor: text;
+      }
+      .terminal .err {
+        color: var(--danger);
+      }
+      .terminal .note {
+        color: var(--faint);
+        font-family: var(--font-ui);
+        font-size: 12.5px;
+      }
+      .terminal .typed {
+        color: var(--accent);
+      }
+      .terminal .placeholder {
+        color: var(--faint);
+        font-family: var(--font-ui);
+        white-space: normal;
+        display: grid;
+        gap: 6px;
+      }
+      .terminal .placeholder b {
+        color: var(--muted);
+        font-weight: 500;
+      }
+      .stdin {
+        display: inline-block;
+        min-width: 12ch;
+        width: 40ch;
+        max-width: 100%;
+        border: 0;
+        outline: 0;
+        padding: 0;
+        margin: 0;
+        background: transparent;
+        color: var(--accent);
+        font: inherit;
+        caret-color: var(--accent);
+        border-bottom: 1px dashed
+          color-mix(in srgb, var(--accent) 50%, transparent);
+      }
+      .python-view {
+        flex: 1;
+        min-height: 0;
+        overflow: auto;
+        margin: 0;
+        padding: 14px 16px;
+        font: 14px/1.7 var(--font-code);
+        white-space: pre;
+        background: var(--term);
+      }
+      .python-view:empty::before {
+        content: attr(data-empty);
+        color: var(--faint);
+        font-family: var(--font-ui);
+        white-space: normal;
+      }
+
+      .words-head {
+        padding: 12px 14px;
+        border-bottom: 1px solid var(--line);
+        display: grid;
+        gap: 10px;
+      }
+      .kudlit {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px 16px;
+        margin: 0;
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .kudlit span {
+        display: inline-flex;
+        align-items: baseline;
+        gap: 6px;
+      }
+      .kudlit b {
+        font-family: var(--font-bay);
+        font-weight: 400;
+        font-size: 20px;
+        color: var(--ink);
+      }
+      .search {
+        position: relative;
+      }
+      .search svg {
+        position: absolute;
+        left: 10px;
+        top: 9px;
+        color: var(--faint);
+      }
+      #search {
+        width: 100%;
+        height: 34px;
+        border-radius: 8px;
+        border: 1px solid var(--line);
+        background: var(--raised);
+        padding: 0 10px 0 32px;
+      }
+      .words {
+        flex: 1;
+        min-height: 0;
+        overflow: auto;
+        padding: 2px 6px 14px;
+      }
+      .words h3 {
+        margin: 14px 8px 4px;
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--faint);
+      }
+      .word {
+        display: grid;
+        grid-template-columns: 4.4em minmax(0, 1fr) auto;
+        align-items: baseline;
+        gap: 0 12px;
+        width: 100%;
+        text-align: left;
+        padding: 6px 8px;
+        border: 0;
+        border-radius: 7px;
+        background: transparent;
+      }
+      .word:hover {
+        background: var(--hover);
+      }
+      .word .b {
+        font-family: var(--font-bay);
+        font-size: 21px;
+        grid-row: span 2;
+        align-self: center;
+        overflow-wrap: anywhere;
+      }
+      .word .l {
+        font-weight: 500;
+      }
+      .word .p {
+        font: 12.5px var(--font-code);
+        color: var(--accent);
+      }
+      .word .m {
+        grid-column: 2 / 4;
+        font-size: 12.5px;
+        color: var(--muted);
+      }
+      .empty-words {
+        padding: 16px 8px;
+        color: var(--muted);
+      }
+
+      /* Status bar */
+      .statusbar {
+        display: flex;
+        align-items: center;
+        gap: 4px 16px;
+        flex-wrap: wrap;
+        min-height: 28px;
+        padding-block: 4px;
+        padding-left: max(14px, env(safe-area-inset-left, 0px));
+        padding-right: max(14px, env(safe-area-inset-right, 0px));
+        font-size: 12px;
+        color: var(--muted);
+        border-top: 1px solid var(--line);
+        background: var(--raised);
+        font-variant-numeric: tabular-nums;
+      }
+      .statusbar button {
+        border: 0;
+        background: transparent;
+        color: inherit;
+        padding: 2px 6px;
+        margin: 0 -6px;
+        border-radius: 4px;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .statusbar button:hover {
+        background: var(--hover);
+        color: var(--ink);
+      }
+      .statusbar .on {
+        color: var(--accent);
+      }
+      .toggle-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--faint);
+      }
+      .on .toggle-dot {
+        background: var(--accent);
+      }
+
+      .toast {
+        position: fixed;
+        left: 50%;
+        bottom: calc(44px + env(safe-area-inset-bottom, 0px));
+        transform: translateX(-50%) translateY(8px);
+        padding: 8px 14px;
+        border-radius: 8px;
+        background: var(--ink);
+        color: var(--panel);
+        font-size: 13px;
+        font-weight: 500;
+        box-shadow: var(--shadow);
+        opacity: 0;
+        pointer-events: none;
+        transition:
+          opacity 0.18s,
+          transform 0.18s;
+        z-index: 20;
+      }
+      .toast.show {
+        opacity: 1;
+        transform: translateX(-50%);
+      }
+
+      @media (max-width: 880px) {
+        body,
+        .app {
+          height: auto;
+          min-height: 100%;
+        }
+        .workspace {
+          grid-template-columns: minmax(0, 1fr);
+          gap: 10px;
+        }
+        .splitter {
+          display: none;
+        }
+        .panel.editor-panel {
+          height: 60vh;
+          min-height: 340px;
+        }
+        .panel.side-panel {
+          height: 60vh;
+          min-height: 360px;
+        }
+        .brand-name small,
+        .btn kbd,
+        .hide-narrow {
+          display: none;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation: none !important;
+          transition: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="app">
+      <header class="appbar">
+        <div class="brand">
+          <span class="brand-name"
+            ><b>Baypy</b><small>Python, in Baybayin</small></span
+          >
+        </div>
+        <span class="lang-pill" id="status" data-state="loading" role="status"
+          >Loading Python…</span
+        >
+        <button class="btn" id="new" type="button" title="New file or example">
+          <svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 5v14M5 12h14" />
+          </svg>
+          New
+        </button>
+        <span class="spacer"></span>
+        <a
+          class="icon-btn"
+          id="github"
+          href="https://github.com/eligibilityy/baypy"
+          target="_blank"
+          rel="noopener"
+          title="Baypy on GitHub"
+          aria-label="Baypy on GitHub"
+        >
+          <svg class="i solid" viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.79 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.68.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"
+            />
+          </svg>
+        </a>
+        <button
+          class="icon-btn"
+          id="theme"
+          type="button"
+          title="Switch light / dark"
+          aria-label="Switch light or dark theme"
+        >
+          <svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />
+          </svg>
+        </button>
+        <button class="btn stop" id="stop" type="button" hidden>
+          <svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="6" y="6" width="12" height="12" rx="2" /></svg
+          >Stop
+        </button>
+        <button class="btn run" id="run" type="button">
+          <svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z"
+            />
+          </svg>
+          <span id="run-label">Run</span> <kbd>Ctrl ↵</kbd>
+        </button>
+      </header>
+
+      <main class="workspace" id="workspace">
+        <section class="panel editor-panel" aria-label="Editor">
+          <div class="panel-head">
+            <div class="tab" aria-selected="true">
+              <span id="filename">main.bay</span>
+            </div>
+            <div class="tools">
+              <button
+                class="icon-btn text"
+                id="convert"
+                type="button"
+                title="Turn every Latin word in the editor into Baybayin"
+              >
+                A → <span class="bay">ᜀ</span>
+              </button>
+              <button
+                class="icon-btn"
+                id="font-down"
+                type="button"
+                title="Smaller text"
+                aria-label="Smaller text"
+              >
+                <svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M4 18 9 6l5 12M5.7 14h6.6M16 12h6" />
+                </svg>
+              </button>
+              <button
+                class="icon-btn"
+                id="font-up"
+                type="button"
+                title="Larger text"
+                aria-label="Larger text"
+              >
+                <svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M4 18 9 6l5 12M5.7 14h6.6M16 12h6M19 9v6" />
+                </svg>
+              </button>
+              <button
+                class="icon-btn"
+                id="copy"
+                type="button"
+                title="Copy code"
+                aria-label="Copy code"
+              >
+                <svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+                  <rect x="9" y="9" width="12" height="12" rx="2" />
+                  <path d="M5 15V5a2 2 0 0 1 2-2h10" />
+                </svg>
+              </button>
+              <button
+                class="icon-btn"
+                id="download"
+                type="button"
+                title="Download as .bay file"
+                aria-label="Download code"
+              >
+                <svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 3v12M7 10l5 5 5-5M5 21h14" />
+                </svg>
+              </button>
+              <button
+                class="icon-btn"
+                id="reset"
+                type="button"
+                title="Reset to the example"
+                aria-label="Reset to the example"
+              >
+                <svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+                  <path d="M3 3v5h5" />
+                </svg>
+              </button>
+            </div>
+          </div>
+          <div class="editor">
+            <div class="gutter" aria-hidden="true">
+              <div class="gutter-inner" id="gutter"></div>
+            </div>
+            <div class="code-wrap">
+              <div class="hl-layer" aria-hidden="true">
+                <div class="active-line" id="active-line"></div>
+                <pre id="hl"></pre>
+              </div>
+              <textarea
+                id="code"
+                spellcheck="false"
+                autocapitalize="off"
+                autocomplete="off"
+                autocorrect="off"
+                wrap="off"
+                aria-label="Baypy code"
+                lang="tl-Tglg"
+                placeholder='Try:  ipakita("kumusta")  then press Ctrl+Enter to run it.'
+              ></textarea>
+            </div>
+          </div>
+        </section>
+
+        <div
+          class="splitter"
+          id="splitter"
+          role="separator"
+          aria-orientation="vertical"
+          aria-label="Resize panels"
+          tabindex="0"
+        ></div>
+
+        <section class="panel side-panel" aria-label="Results">
+          <div class="panel-head" role="tablist" id="tabs">
+            <button
+              class="tab"
+              role="tab"
+              id="tab-terminal"
+              aria-controls="view-terminal"
+              aria-selected="true"
+              type="button"
+            >
+              Terminal
+            </button>
+            <button
+              class="tab"
+              role="tab"
+              id="tab-python"
+              aria-controls="view-python"
+              aria-selected="false"
+              type="button"
+            >
+              Python
+            </button>
+            <button
+              class="tab"
+              role="tab"
+              id="tab-words"
+              aria-controls="view-words"
+              aria-selected="false"
+              type="button"
+            >
+              <span class="bay">ᜐᜎᜒᜆ</span> Words
+            </button>
+            <div class="tools">
+              <span class="run-chip" id="run-chip" hidden></span>
+              <button
+                class="icon-btn"
+                id="clear"
+                type="button"
+                title="Clear terminal"
+                aria-label="Clear terminal"
+              >
+                <svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14" />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div
+            class="view"
+            id="view-terminal"
+            role="tabpanel"
+            aria-labelledby="tab-terminal"
+          >
+            <pre class="terminal" id="terminal" aria-live="polite"></pre>
+          </div>
+          <div
+            class="view"
+            id="view-python"
+            role="tabpanel"
+            aria-labelledby="tab-python"
+            hidden
+          >
+            <pre
+              class="python-view"
+              id="python"
+              data-empty="The Python translation appears here once the interpreter has loaded."
+            ></pre>
+          </div>
+          <div
+            class="view"
+            id="view-words"
+            role="tabpanel"
+            aria-labelledby="tab-words"
+            hidden
+          >
+            <div class="words-head">
+              <p class="kudlit" aria-label="How Baybayin vowels work">
+                <span><b>ᜃ</b>ka</span><span><b>ᜃᜒ</b>ki / ke</span
+                ><span><b>ᜃᜓ</b>ku / ko</span
+                ><span><b>ᜃ᜔</b>k, the cross removes the vowel</span>
+              </p>
+              <div class="search">
+                <svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+                  <circle cx="11" cy="11" r="7" />
+                  <path d="m20 20-3.5-3.5" />
+                </svg>
+                <input
+                  id="search"
+                  type="search"
+                  placeholder="Search: kung, print, loop…"
+                  aria-label="Search words"
+                />
+              </div>
+            </div>
+            <div class="words" id="words"></div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="statusbar">
+        <span id="cursor-pos">Ln 1, Col 1</span>
+        <span class="hide-narrow">Spaces: 4</span>
+        <span class="hide-narrow">UTF-8</span>
+        <button type="button" id="ime" title="Ctrl+B" aria-pressed="true">
+          <span class="toggle-dot"></span>Baybayin typing
+        </button>
+        <span class="spacer"></span>
+        <span class="hide-narrow" id="hint"
+          >Try typing tagalog and then pressing space!</span
+        >
+        <span id="runtime">Pyodide</span>
+      </footer>
+    </div>
+
+    <dialog class="start" id="start" aria-labelledby="start-title">
+      <div class="start-head">
+        <div>
+          <h2 id="start-title">What do you want to write?</h2>
+          <p>
+            Start with an empty file or open an example. The
+            <b>New</b> button brings you back here any time.
+          </p>
+        </div>
+        <button
+          class="icon-btn"
+          id="start-close"
+          type="button"
+          aria-label="Close"
+          title="Close (Esc)"
+        >
+          <svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M6 6l12 12M18 6 6 18" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="start-body">
+        <div class="start-actions">
+          <button class="start-card blank" id="start-blank" type="button">
+            <span class="start-icon" aria-hidden="true">
+              <svg class="i" viewBox="0 0 24 24">
+                <path d="M12 5v14M5 12h14" />
+              </svg>
+            </span>
+            <span class="start-text">
+              <b>New blank file</b>
+              <span>An empty main.bay, ready for your own code.</span>
+            </span>
+          </button>
+          <button class="start-card" id="start-continue" type="button" hidden>
+            <span class="start-icon" aria-hidden="true">
+              <svg class="i" viewBox="0 0 24 24">
+                <path d="M4 20h4L18.5 9.5a2.1 2.1 0 0 0-4-4L4 16v4z" />
+              </svg>
+            </span>
+            <span class="start-text">
+              <b>Continue where you left off</b>
+              <span id="continue-detail"></span>
+            </span>
+          </button>
+        </div>
+
+        <h3>Examples</h3>
+        <div class="example-grid" id="example-grid"></div>
+      </div>
+
+      <label class="start-foot">
+        <input type="checkbox" id="start-on-open" />
+        Show this when the page opens
+      </label>
+    </dialog>
+
+    <div class="toast" id="toast" role="status"></div>
+
+    <script src="translit.js"></script>
+    <script src="highlight.js"></script>
+    <script src="baypy-bundle.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
