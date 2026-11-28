@@ -18,14 +18,14 @@ from baypy import keywords, transliterate  # noqa: E402
 
 # Start dialog cards. The title comes from each file's first line.
 EXAMPLE_INFO = {
-    "01_kumusta": ("Print a greeting, then ask for a name.", ["print", "input"]),
-    "02_bati": ("A function that repeats a greeting.", ["functions", "loops"]),
-    "03_pagpaparami": ("A 9 × 9 table from two nested loops.", ["nested loops", "f-strings"]),
-    "04_mga_kaibigan": ("Number a list of names, then sort it.", ["tuples", "enumerate"]),
-    "05_palamig": ("Price every drink and sinker combination.", ["dictionaries", "methods"]),
-    "06_hayop": ("Animals that speak, with inheritance.", ["classes"]),
-    "07_subukan": ("Catch a divide-by-zero mistake.", ["try / except"]),
-    "08_hulaan": ("Guess the number the computer picked.", ["input", "random"]),
+    "01_kumusta": ("Simple greeting that asks for a name", ["print", "input"]),
+    "02_bati": ("For-loop example that repeats a greeting", ["functions", "loops"]),
+    "03_pagpaparami": ("n x n multiplication table from two nested loops", ["nested loops", "f-strings"]),
+    "04_mga_kaibigan": ("Number a list of names then sorts it", ["tuples", "enumerate"]),
+    "05_palamig": ("Price every drink and sinker combination", ["dictionaries", "methods"]),
+    "06_hayop": ("Class examples with animals", ["classes"]),
+    "07_subukan": ("Example of an divide-by-zero error", ["try / except"]),
+    "08_hulaan": ("Number guessing game using the random module", ["input", "random"]),
 }
 
 

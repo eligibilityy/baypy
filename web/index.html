@@ -28,108 +28,141 @@
     </script>
     <style>
       :root {
-        --bg: #e8ece7;
+        /* Xcode-inspired Light Theme */
+        --bg: #f5f5f7;
         --panel: #ffffff;
-        --raised: #f3f6f2;
-        --hover: #e9eee8;
-        --line: #d7ddd4;
-        --ink: #17201a;
-        --muted: #5b695f;
-        --faint: #8c978f;
-        --accent: #0c855b;
-        --accent-soft: rgba(12, 133, 91, 0.12);
-        --run: #0f8a5f;
-        --run-hover: #0c774f;
+        --raised: #f0f0f2;
+        --hover: #e8e8ed;
+        --line: #d8d8dc;
+
+        --ink: #1d1d1f;
+        --muted: #6e6e73;
+        --faint: #98989d;
+
+        /* Apple System Blue */
+        --accent: #007aff;
+        --accent-soft: rgba(0, 122, 255, 0.1);
+
+        --run: #007aff;
+        --run-hover: #0066d6;
         --run-ink: #ffffff;
-        --danger: #c2372c;
-        --warn: #9d5d00;
-        --term: #fafbf9;
-        --active-line: rgba(12, 133, 91, 0.065);
-        --selection: rgba(12, 133, 91, 0.24);
-        --shadow:
-          0 1px 2px rgba(20, 30, 24, 0.06), 0 4px 16px rgba(20, 30, 24, 0.05);
 
-        --hl-keyword: #a2307f;
-        --hl-const: #6a4cb8;
-        --hl-builtin: #0b6a86;
-        --hl-method: #3d5cab;
-        --hl-def: #0c855b;
-        --hl-string: #8a5a00;
-        --hl-number: #b0461a;
-        --hl-comment: #7b877f;
+        --danger: #ff453a;
+        --warn: #ff9f0a;
 
+        --term: #ffffff;
+        --active-line: rgba(0, 122, 255, 0.06);
+        --selection: rgba(0, 122, 255, 0.2);
+
+        /* Flat UI: no shadows */
+        --shadow: none;
+
+        /* Syntax Highlighting */
+        --hl-keyword: #ad3da4;
+        --hl-const: #703daa;
+        --hl-builtin: #267cb5;
+        --hl-method: #326dad;
+        --hl-def: #22863a;
+        --hl-string: #c44735;
+        --hl-number: #806b00;
+        --hl-comment: #8e8e93;
+
+        /* Typography */
         --font-ui: "Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
         --font-code:
           "Geist Mono", "Noto Sans Tagalog", "Segoe UI Historic", ui-monospace,
           Consolas, monospace;
         --font-bay: "Noto Sans Tagalog", "Segoe UI Historic", sans-serif;
+
         --code-size: 16px;
         --code-line: 28px;
         --pad-top: 14px;
-        --radius: 10px;
+
+        --radius: 8px;
+
         color-scheme: light;
       }
+
+      /* Automatic Dark Theme */
       @media (prefers-color-scheme: dark) {
         :root:not([data-theme="light"]) {
-          --bg: #080b0a;
-          --panel: #0f1412;
-          --raised: #141a17;
-          --hover: #1b2420;
-          --line: #222c27;
-          --ink: #e2e9e4;
-          --muted: #8d9b93;
-          --faint: #5f6c65;
-          --accent: #43d19f;
-          --accent-soft: rgba(67, 209, 159, 0.12);
-          --run: #1c9c6c;
-          --run-hover: #22b07b;
+          --bg: #1e1e1e;
+          --panel: #252526;
+          --raised: #2d2d30;
+          --hover: #37373d;
+          --line: #3f3f46;
+
+          --ink: #f5f5f7;
+          --muted: #a1a1a6;
+          --faint: #77777d;
+
+          --accent: #0a84ff;
+          --accent-soft: rgba(10, 132, 255, 0.14);
+
+          --run: #0a84ff;
+          --run-hover: #409cff;
           --run-ink: #ffffff;
-          --danger: #ff7266;
-          --warn: #eeb04c;
-          --term: #0b0f0d;
-          --active-line: rgba(255, 255, 255, 0.04);
-          --selection: rgba(67, 209, 159, 0.26);
-          --shadow:
-            0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 24px rgba(0, 0, 0, 0.25);
-          --hl-keyword: #f08cc8;
-          --hl-const: #b9a3f6;
-          --hl-builtin: #6cc6e0;
-          --hl-method: #9db3f2;
-          --hl-def: #43d19f;
-          --hl-string: #e2b65c;
-          --hl-number: #f29a70;
-          --hl-comment: #6e7c74;
+
+          --danger: #ff6961;
+          --warn: #ffb340;
+
+          --term: #1e1e1e;
+          --active-line: rgba(255, 255, 255, 0.045);
+          --selection: rgba(10, 132, 255, 0.28);
+
+          --shadow: none;
+
+          /* Xcode-inspired Dark Syntax */
+          --hl-keyword: #fc5fa3;
+          --hl-const: #d0a8ff;
+          --hl-builtin: #5dd8ff;
+          --hl-method: #67b7ff;
+          --hl-def: #67d4a5;
+          --hl-string: #fc6a5d;
+          --hl-number: #d0bf69;
+          --hl-comment: #7f848e;
+
           color-scheme: dark;
         }
       }
+
+      /* Explicit Dark Theme */
       :root[data-theme="dark"] {
-        --bg: #080b0a;
-        --panel: #0f1412;
-        --raised: #141a17;
-        --hover: #1b2420;
-        --line: #222c27;
-        --ink: #e2e9e4;
-        --muted: #8d9b93;
-        --faint: #5f6c65;
-        --accent: #43d19f;
-        --accent-soft: rgba(67, 209, 159, 0.12);
-        --run: #1c9c6c;
-        --run-hover: #22b07b;
+        --bg: #1e1e1e;
+        --panel: #252526;
+        --raised: #2d2d30;
+        --hover: #37373d;
+        --line: #3f3f46;
+
+        --ink: #f5f5f7;
+        --muted: #a1a1a6;
+        --faint: #77777d;
+
+        --accent: #0a84ff;
+        --accent-soft: rgba(10, 132, 255, 0.14);
+
+        --run: #0a84ff;
+        --run-hover: #409cff;
         --run-ink: #ffffff;
-        --danger: #ff7266;
-        --warn: #eeb04c;
-        --term: #0b0f0d;
-        --active-line: rgba(255, 255, 255, 0.04);
-        --selection: rgba(67, 209, 159, 0.26);
-        --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 24px rgba(0, 0, 0, 0.25);
-        --hl-keyword: #f08cc8;
-        --hl-const: #b9a3f6;
-        --hl-builtin: #6cc6e0;
-        --hl-method: #9db3f2;
-        --hl-def: #43d19f;
-        --hl-string: #e2b65c;
-        --hl-number: #f29a70;
-        --hl-comment: #6e7c74;
+
+        --danger: #ff6961;
+        --warn: #ffb340;
+
+        --term: #1e1e1e;
+        --active-line: rgba(255, 255, 255, 0.045);
+        --selection: rgba(10, 132, 255, 0.28);
+
+        --shadow: none;
+
+        --hl-keyword: #fc5fa3;
+        --hl-const: #d0a8ff;
+        --hl-builtin: #5dd8ff;
+        --hl-method: #67b7ff;
+        --hl-def: #67d4a5;
+        --hl-string: #fc6a5d;
+        --hl-number: #d0bf69;
+        --hl-comment: #7f848e;
+
         color-scheme: dark;
       }
 
@@ -1055,15 +1088,464 @@
           transition: none !important;
         }
       }
+
+      /* ---------------------------------------------------------
+         Xcode interaction pass
+         Flat surfaces, compact toolbars, quiet separators, and
+         clear active/focus states. Existing application controls
+         and their IDs are intentionally preserved.
+      ---------------------------------------------------------- */
+
+      :root {
+        --radius: 8px;
+        --toolbar-height: 48px;
+        --focus-ring: color-mix(in srgb, var(--accent) 72%, transparent);
+      }
+
+      html {
+        background: var(--bg);
+        scrollbar-color: var(--faint) transparent;
+        scrollbar-width: thin;
+      }
+
+      body {
+        overflow: hidden;
+      }
+
+      .app {
+        min-height: 0;
+        grid-template-rows: var(--toolbar-height) minmax(0, 1fr) 30px;
+        background: var(--bg);
+      }
+
+      /* Main toolbar */
+      .appbar {
+        min-height: var(--toolbar-height);
+        flex-wrap: nowrap;
+        gap: 8px;
+        padding: 0 14px;
+        border-bottom: 1px solid var(--line);
+        background: var(--raised);
+      }
+
+      .brand {
+        min-width: 0;
+        margin-right: 8px;
+        gap: 9px;
+      }
+
+      .brand-name {
+        gap: 2px;
+      }
+
+      .brand-name b {
+        font-size: 14px;
+        letter-spacing: -0.015em;
+      }
+
+      .brand-name small {
+        font-size: 11px;
+      }
+
+      .lang-pill {
+        height: 26px;
+        padding-inline: 9px;
+        border: 0;
+        border-radius: 6px;
+        background: var(--hover);
+        font-size: 11px;
+      }
+
+      .btn {
+        height: 30px;
+        padding-inline: 10px;
+        border-radius: 6px;
+        border-color: transparent;
+        background: transparent;
+        font-size: 12px;
+        transition:
+          background-color 120ms ease,
+          color 120ms ease;
+      }
+
+      .btn:hover {
+        background: var(--hover);
+      }
+
+      .btn.run {
+        min-width: 78px;
+        padding-inline: 12px;
+        border-color: var(--run);
+        border-radius: 6px;
+        box-shadow: none;
+      }
+
+      .btn.run:active,
+      .start-card:active,
+      .example-card:active {
+        transform: translateY(1px);
+      }
+
+      .appbar .icon-btn {
+        width: 30px;
+        height: 30px;
+        border: 0;
+        border-radius: 6px;
+        background: transparent;
+      }
+
+      .appbar .icon-btn:hover {
+        background: var(--hover);
+      }
+
+      /* Workspace and panels */
+      .workspace {
+        gap: 0;
+        padding: 10px 12px;
+        min-height: 0;
+      }
+
+      .panel {
+        border-radius: 8px;
+        box-shadow: none;
+        background: var(--panel);
+      }
+
+      .panel:focus-within {
+        border-color: color-mix(in srgb, var(--accent) 34%, var(--line));
+      }
+
+      .panel-head {
+        height: 38px;
+        align-items: center;
+        gap: 0;
+        padding: 0 6px;
+        background: var(--raised);
+      }
+
+      .panel-head .tools {
+        gap: 2px;
+      }
+
+      .tab {
+        align-self: stretch;
+        position: relative;
+        padding-inline: 12px;
+        border-bottom-width: 2px;
+        border-radius: 0;
+        font-size: 12px;
+        transition:
+          color 120ms ease,
+          background-color 120ms ease;
+      }
+
+      .tab[aria-selected="true"] {
+        background: var(--panel);
+        font-weight: 600;
+      }
+
+      /* Make result tabs read like Xcode's compact segmented selector. */
+      #tabs {
+        position: relative;
+      }
+
+      #tabs > .tab {
+        align-self: center;
+        height: 26px;
+        margin: 0 2px;
+        padding-inline: 11px;
+        border: 0;
+        border-radius: 5px;
+      }
+
+      #tabs > .tab[aria-selected="true"] {
+        color: var(--ink);
+        background: var(--hover);
+        box-shadow: inset 0 0 0 1px var(--line);
+      }
+
+      #tabs > .tab:hover:not([aria-selected="true"]) {
+        background: color-mix(in srgb, var(--hover) 65%, transparent);
+      }
+
+      .panel-head .icon-btn {
+        width: 28px;
+        height: 28px;
+        border-radius: 5px;
+      }
+
+      .splitter {
+        width: 12px;
+        position: relative;
+      }
+
+      .splitter::before {
+        width: 1px;
+        height: 100%;
+        border-radius: 0;
+        background: var(--line);
+      }
+
+      .splitter:hover::before,
+      .splitter.dragging::before,
+      .splitter:focus-visible::before {
+        width: 2px;
+        height: 100%;
+        background: var(--accent);
+      }
+
+      /* Editor */
+      .editor {
+        background: var(--panel);
+      }
+
+      .gutter {
+        min-width: 3.8em;
+        padding-right: 14px;
+        background: var(--panel);
+        font-size: 12px;
+      }
+
+      .gutter-inner span.on {
+        color: var(--accent);
+      }
+
+      #hl,
+      #code {
+        font-size: var(--code-size);
+        line-height: var(--code-line);
+      }
+
+      #code {
+        caret-color: var(--accent);
+      }
+
+      #code:focus {
+        outline: none;
+      }
+
+      .active-line {
+        background: var(--active-line);
+      }
+
+      /* Output and dictionary */
+      .terminal,
+      .python-view {
+        background: var(--term);
+      }
+
+      .terminal {
+        padding: 16px 18px 28px;
+        font-size: 13px;
+        line-height: 1.75;
+      }
+
+      .python-view {
+        padding: 16px 18px;
+        font-size: 13px;
+      }
+
+      .run-chip {
+        height: 22px;
+        border-radius: 5px;
+        font-size: 11px;
+      }
+
+      .words-head {
+        padding: 12px;
+        background: var(--panel);
+      }
+
+      #search {
+        height: 32px;
+        border-radius: 6px;
+        background: var(--raised);
+        font-size: 12px;
+        transition:
+          border-color 120ms ease,
+          background-color 120ms ease;
+      }
+
+      #search:focus {
+        border-color: var(--accent);
+        background: var(--panel);
+        outline: none;
+      }
+
+      .word {
+        border-radius: 5px;
+        transition: background-color 100ms ease;
+      }
+
+      .word:focus-visible {
+        outline: 2px solid var(--focus-ring);
+        outline-offset: -2px;
+      }
+
+      /* Native-feeling dialog: crisp edges, no decorative blur. */
+      .start {
+        border-radius: 10px;
+        box-shadow: 0 16px 48px rgba(0, 0, 0, 0.22);
+      }
+
+      .start::backdrop {
+        background: rgba(0, 0, 0, 0.38);
+        backdrop-filter: none;
+      }
+
+      .start-card,
+      .example-card {
+        border-radius: 7px;
+        box-shadow: none;
+      }
+
+      .start-card {
+        padding: 12px 14px;
+        background: var(--panel);
+      }
+
+      .start-card.blank {
+        background: var(--accent-soft);
+        border-color: color-mix(in srgb, var(--accent) 42%, var(--line));
+      }
+
+      .start-icon {
+        width: 32px;
+        height: 32px;
+        border-radius: 7px;
+        box-shadow: none;
+      }
+
+      .example-card {
+        padding: 11px 12px;
+      }
+
+      .example-card .preview {
+        border-radius: 5px;
+        background: var(--term);
+      }
+
+      .start-foot {
+        background: var(--raised);
+      }
+
+      /* Status bar */
+      .statusbar {
+        min-height: 30px;
+        padding-block: 3px;
+        background: var(--raised);
+        font-size: 11px;
+      }
+
+      .statusbar button {
+        border-radius: 5px;
+      }
+
+      /* Consistent, restrained interaction feedback */
+      button,
+      a.icon-btn,
+      .word,
+      .tab {
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      button:focus-visible,
+      a.icon-btn:focus-visible,
+      #search:focus-visible {
+        outline: 2px solid var(--focus-ring);
+        outline-offset: 2px;
+      }
+
+      button:disabled {
+        cursor: not-allowed;
+        opacity: 0.45;
+      }
+
+      ::selection {
+        background: var(--selection);
+      }
+
+      @media (max-width: 880px) {
+        body {
+          overflow: auto;
+        }
+
+        .app {
+          min-height: 100%;
+          grid-template-rows: auto 1fr auto;
+        }
+
+        .appbar {
+          min-height: 48px;
+          flex-wrap: wrap;
+          padding-block: 8px;
+        }
+
+        .workspace {
+          gap: 10px;
+          padding: 10px;
+        }
+
+        .panel {
+          border-radius: 8px;
+        }
+
+        .splitter {
+          display: none;
+        }
+      }
+
+      @media (max-width: 520px) {
+        .appbar {
+          gap: 6px;
+          padding-inline: 10px;
+        }
+
+        .brand {
+          margin-right: 2px;
+        }
+
+        .lang-pill {
+          order: 3;
+        }
+
+        .appbar .spacer {
+          flex-basis: 100%;
+          height: 0;
+        }
+
+        .btn.run {
+          margin-left: auto;
+        }
+
+        .panel-head {
+          overflow-x: auto;
+        }
+
+        #tabs > .tab {
+          padding-inline: 8px;
+        }
+
+        .statusbar {
+          gap: 4px 10px;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .btn,
+        .tab,
+        .word,
+        #search {
+          transition: none !important;
+        }
+      }
     </style>
   </head>
   <body>
     <div class="app">
       <header class="appbar">
         <div class="brand">
-          <span class="brand-name"
-            ><b>Baypy</b><small>Python, in Baybayin</small></span
-          >
+          <span class="brand-name"><b>Baypy</b></span>
         </div>
         <span class="lang-pill" id="status" data-state="loading" role="status"
           >Loading Python…</span
@@ -1116,8 +1598,8 @@
         </button>
       </header>
 
-      <main class="workspace" id="workspace">
-        <section class="panel editor-panel" aria-label="Editor">
+      <main class="workspace" id="workspace" aria-label="Baypy workspace">
+        <section class="panel editor-panel" aria-label="Code editor">
           <div class="panel-head">
             <div class="tab" aria-selected="true">
               <span id="filename">main.bay</span>
@@ -1129,7 +1611,30 @@
                 type="button"
                 title="Turn every Latin word in the editor into Baybayin"
               >
-                A → <span class="bay">ᜀ</span>
+                <svg
+                  class="i"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                  color="currentColor"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path
+                    d="M19 21L15.7004 13.4581C15.5787 13.1798 15.3037 13 15 13C14.6963 13 14.4213 13.1798 14.2996 13.4581L11 21M13 18H17"
+                  ></path>
+                  <path d="M2 6H13"></path>
+                  <path d="M8 6V4"></path>
+                  <path d="M11 6C10.4 8.5 7.76 14.2 2 17"></path>
+                  <path
+                    d="M5.5 9.5C6.48993 11.1805 7.95951 12.8751 10 14.5"
+                  ></path>
+                  <path
+                    d="M19.5 5.9375V7.5M19.5 7.5V9.0625M19.5 7.5H18.25M19.5 7.5H20.75M22 7.5L20.9156 7.13852C20.4179 6.97263 20.0274 6.58211 19.8615 6.08443L19.5 5L19.1385 6.08443C18.9726 6.58211 18.5821 6.97263 18.0844 7.13852L17 7.5L18.0844 7.86148C18.5821 8.02737 18.9726 8.41789 19.1385 8.91557L19.5 10L19.8615 8.91557C20.0274 8.41789 20.4179 8.02737 20.9156 7.86148L22 7.5Z"
+                  ></path>
+                </svg>
               </button>
               <button
                 class="icon-btn"
@@ -1341,10 +1846,10 @@
     <dialog class="start" id="start" aria-labelledby="start-title">
       <div class="start-head">
         <div>
-          <h2 id="start-title">What do you want to write?</h2>
+          <h2 id="start-title">Welcome to Baypy!</h2>
           <p>
-            Start with an empty file or open an example. The
-            <b>New</b> button brings you back here any time.
+            Check out one of the code snippets below. You can open this window
+            again by pressing the <strong>New</strong> button at the top left.
           </p>
         </div>
         <button
@@ -1369,8 +1874,8 @@
               </svg>
             </span>
             <span class="start-text">
-              <b>New blank file</b>
-              <span>An empty main.bay, ready for your own code.</span>
+              <b>Blank file</b>
+              <span>Start coding</span>
             </span>
           </button>
           <button class="start-card" id="start-continue" type="button" hidden>
